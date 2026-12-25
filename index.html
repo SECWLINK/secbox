@@ -805,12 +805,12 @@ color:#9ae6b4;border-color:#2f7d4f}
           <span class="sec-own">我的项目</span>
           <span class="sec-ver">v1.0 · 10 类 56 项</span>
         </div>
-        <p>除了这个 CTF 工具箱，我还做了一套更全的浏览器端安全工具：编码解码、加密算法、哈希校验、隐写分析、压缩包处理、流量与 SQL、信息收集、二维码、区块链、杂项，10 类 56 项，运算全在浏览器本地做、不上传。它就是本站的第二个页面（<b>secbox/</b>），点下面按钮直接全屏打开——不再用 iframe 套在主页里，因为套在页面里的框架会被平台加登录墙挡住，只剩一条「豆包网页 / 登录」的横条。</p>
+        <p>除了这个 CTF 工具箱，我还做了一套更全的浏览器端安全工具：编码解码、加密算法、哈希校验、隐写分析、压缩包处理、流量与 SQL、信息收集、二维码、区块链、杂项，10 类 56 项，运算全在浏览器本地做、不上传。它在 GitHub Pages 上和这个工具箱是<b>同一个站点</b>（根页是工具箱，<b>secbox/</b> 子页就是这套工具）；豆包这个应用平台只挂单页，子路径会 404，所以这里只能给外链入口，打不开多半是你这台电脑到 github.io 的网络不通（换网络或挂代理再试）。</p>
         <div class="sec-open">
-          <a class="sec-btn" href="./secbox/" target="_blank" rel="noopener">打开 SecBox 工具台 →</a>
-          <span class="sec-open-hint">同一个站点、同一个域名，全屏打开，56 项工具全部可用</span>
+          <a class="sec-btn" href="https://secwlink.github.io/secbox/secbox/" target="_blank" rel="noopener">打开 SecBox 工具台 →</a>
+          <span class="sec-open-hint">要么用上面那个入口，要么走 GitHub Pages（同一站点的子页面）。你这台电脑到 github.io 的网络不稳，打不开时先用下面这个离线包。</span>
         </div>
-        <div class="sec-note">这一页跑的原版前端不是重写的：<b>secbox/index.html</b> 与 <b>secbox/assets/</b> 下 7 个文件按私有仓库 <b>SECWLINK/secbox</b>（main，2026-11-25）原样放进来，一个字没改。下载页里属于攻击工具集整包、商业软件破解版的条目已全部下线，默认不显示。</div>
+        <div class="sec-note">SecBox 的原版前端没有重写：仓库 <b>SECWLINK/secbox</b> 里 <b>secbox/index.html</b> 与 <b>assets/</b> 7 个文件就是她原来那套，一个字没改。下载页里属于攻击工具集整包、内网凭据类、商业软件破解版的 12 条，现在用账户口令加密存放：页面里没有明文直链，任何一台电脑输入口令就能解开，别人打开看不到。</div>
       </div>
 
       <div class="home-card">
@@ -1382,9 +1382,9 @@ http.createServer((req, res) => {
           <div id="dl-cats" class="dl-cats"></div>
         </aside>
         <div class="dl-main">
-          <p class="dl-hint">标注 <b>直接下载</b> 的条目都实测过：点开就是安装包/压缩包本体，不会跳到介绍页。<b>免安装</b> 表示解压就能用、不需要管理员权限，适合机房。带 GitHub 的地址已自动套 <code>gh-proxy.com</code> 代理，机房上不了 GitHub 也能下。另有 <b>本地打包</b> 条目：针对 <code>D:\桌面\CTF工具</code> 里那批没有官网直链的工具，<b>一条一个独立 zip</b>，不做合集大包。<b>已下线</b>：渗透工具集整包（天狐、随波逐流）、内网/凭据类工具、商业软件破解免装版，共 12 条默认不显示——只在自己这台浏览器点下面那个开关才看得到，别人打开这个页面看不到。</p>
+          <p class="dl-hint">标注 <b>直接下载</b> 的条目都实测过：点开就是安装包/压缩包本体，不会跳到介绍页。<b>免安装</b> 表示解压就能用、不需要管理员权限，适合机房。带 GitHub 的地址已自动套 <code>gh-proxy.com</code> 代理，机房上不了 GitHub 也能下。另有 <b>本地打包</b> 条目：针对 <code>D:\桌面\CTF工具</code> 里那批没有官网直链的工具，<b>一条一个独立 zip</b>，不做合集大包。<b>已下线</b>：渗透工具集整包（天狐、随波逐流）、内网/凭据类工具、商业软件破解免装版，共 12 条不在页面里——内容用账户口令加密存放，在任何一台电脑输入口令才解开，换机器一样能用，别人打开看不到。</p>
           <input id="dl-search" class="dl-search" type="search" placeholder="搜索名称或用途" autocomplete="off">
-          <button type="button" id="dl-hidden-toggle" class="dl-hide-tog">显示已下线条目 · 仅本机</button>
+          <button type="button" id="dl-hidden-toggle" class="dl-hide-tog">用账户口令查看已下线条目</button>
           <div id="dl-grid" class="dl-grid"></div>
           <p id="dl-empty" class="dl-empty" hidden>没有匹配的条目</p>
         </div>
@@ -3430,7 +3430,6 @@ function md5Hex(u8) {
     {"name":"Temurin JRE","use":"运行 Stegsolve 等 jar 工具","url":"https://adoptium.net/temurin/releases/","note":"机房没有 Java 才需要，优先找免安装 zip；装完把 java 加到 PATH 才能双击 jar。","portable":true,"cat":"base-env"},
     {"name":"SecLists 字典","use":"目录、参数、密码爆破字典大全","url":"https://gh-proxy.com/https://github.com/danielmiessler/SecLists/archive/refs/heads/master.zip","note":"实测整个包 190MB，机房下得慢。其实只要 Discovery/Web-Content/common.txt 和 directory-list-2.3-medium.txt 两个文件就够用，可以先只挑这几个下。","portable":true,"cat":"base-dict","linkText":"直接下载 · 190MB"},
     {"name": "随波逐流 OCR 识别工具 V4.0beta（本地打包 · 344MB）", "use": "截图/图片批量 OCR 取文字", "url": "https://aka.doubaocdn.com/s/FoBmVfQUxU", "note": "344MB，整包里最大的一份，官网没有直链。图片题里字太小、手写体、菜单截图肉眼认不出的，拖进去直接出文字（可框选区域）。文件名带 .zip，下载完直接解压得到 exe，免安装。", "portable": true, "cat": "misc-img", "linkText": "直接下载 · 344MB"},
-    {"hidden":1,"name": "010 Editor 15.0.2 免装版", "use": "十六进制模板、ZIP/PNG 结构解析、批量脚本", "url": "https://aka.doubaocdn.com/s/xQZHcNnTSM", "note": "21.3MB。商业软件，服务器里带的就是这个版本，解压即用、不用装也不用序列号激活步骤（本机是已激活的绿色包）。改 ZIP 加密位、改 PNG 宽高、跑 1Byte 模板都靠它。", "portable": true, "cat": "misc-hex", "linkText": "直接下载 · 21.3MB"},
     {"name": "7kbscan-WebPathBrute", "use": "Windows 原生目录/后台扫描 GUI", "url": "https://aka.doubaocdn.com/s/ZVCyIZAorf", "note": "0.3MB。不依赖 Python，双击就开，填 URL + 字典直接扫。Bugku Web 找后台/找 flag.php 的首选。", "portable": true, "cat": "web-scan", "linkText": "直接下载 · 0.3MB"},
     {"name": "冰蝎3.0 流量解密工具 2.0", "use": "冰蝎 webshell 加密流量解密", "url": "https://aka.doubaocdn.com/s/PcfgdARk2N", "note": "10.1MB。流量题里出现 AES 加密的 POST 包，基本就是冰蝎：导入 pcap 选密钥直接解出明文命令和回显。", "portable": true, "cat": "misc-net", "linkText": "直接下载 · 10.1MB"},
     {"name": "纯均 CTF 编码转换工具（国庆版）", "use": "常见编码互转、自动识别", "url": "https://aka.doubaocdn.com/s/LIEd58MZT8", "note": "9.3MB。免安装 exe，粘字符串进去自动试 Base 系/URL/Hex/栅栏，和随波逐流互为备份。", "portable": true, "cat": "misc-code", "linkText": "直接下载 · 9.3MB"},
@@ -3440,8 +3439,6 @@ function md5Hex(u8) {
     {"name": "随波逐流 CTF 编码工具 V7.2", "use": "暴力解码、一键试全部编码", "url": "https://aka.doubaocdn.com/s/9sUkWg85lT", "note": "9.8MB。免安装 exe。粘一段密文点「自动解码」，它按 200 多种编码轮着试，MISC 编码题第一站。", "portable": true, "cat": "misc-code", "linkText": "直接下载 · 9.8MB"},
     {"name": "随言随语 编码加解密 V1.0", "use": "编码/古典密码加解密", "url": "https://aka.doubaocdn.com/s/448lyCon2P", "note": "7.8MB。免安装。培根、栅栏、摩斯、曲路这些古典密码能直接加解密对照，配随波逐流用。", "portable": true, "cat": "misc-code", "linkText": "直接下载 · 7.8MB"},
     {"name": "轩禹 CTF_RSA 工具 2.1", "use": "图形化 RSA 攻击（低指数/共模/大数分解）", "url": "https://aka.doubaocdn.com/s/pIO2aQycU3", "note": "11.2MB。免安装 GUI。把 n e c 填进去点攻击类型，不用自己写脚本，Crypto 入门题够用。", "portable": true, "cat": "crypto-rsa", "linkText": "直接下载 · 11.2MB"},
-    {"hidden":1,"name": "Accent Office Password Recovery 9.6", "use": "Word/Excel/PPT 文档密码恢复", "url": "https://aka.doubaocdn.com/s/E4vC2DEhCT", "note": "22.1MB。商业软件（本机是免装版）。Office 文档加密题用它跑字典/掩码，比 hashcat 的 office 模式好上手。", "portable": true, "cat": "misc-zip", "linkText": "直接下载 · 22.1MB"},
-    {"hidden":1,"name": "ARCHPR 4.54", "use": "ZIP/RAR 密码暴力、掩码、字典", "url": "https://aka.doubaocdn.com/s/lhs1N3LKE0", "note": "4.2MB。商业软件免装版，图形界面点几下就能跑。已知密码长度/字符集时比 john 直观，机房最常用。", "portable": true, "cat": "misc-zip", "linkText": "直接下载 · 4.2MB"},
     {"name": "BF 文件分离_一把梭", "use": "按文件头自动分离嵌入文件", "url": "https://aka.doubaocdn.com/s/wnvuzNaFzK", "note": "13.8MB。免安装。图片里塞了 zip/rar/png 时，它按 magic 自动切开，不用记 binwalk 参数。", "portable": true, "cat": "misc-img", "linkText": "直接下载 · 13.8MB"},
     {"name": "CaptfEncoder 3.1.2", "use": "编码转换+古典密码合集", "url": "https://aka.doubaocdn.com/s/Cv3qaDEqXH", "note": "5.7MB。免安装。分类清楚的编码/密码转换器，界面是中文的，适合边做边对。", "portable": true, "cat": "misc-code", "linkText": "直接下载 · 5.7MB"},
     {"name": "D盾 d_safe 2.1.8.6", "use": "webshell 查杀、后门检测", "url": "https://aka.doubaocdn.com/s/uyV75jLbRR", "note": "7.3MB。免装目录版（官网只给安装版）。Web 题给一堆源码时，指目录进去扫一句话木马/冰蝎马。", "portable": true, "cat": "web-scan", "linkText": "直接下载 · 7.3MB"},
@@ -3449,25 +3446,16 @@ function md5Hex(u8) {
     {"name": "GIF 图片分离_一把梭 3.0", "use": "GIF 拆帧、帧间差异合成", "url": "https://aka.doubaocdn.com/s/Gx51DmfTyH", "note": "17.2MB。免安装。GIF 隐写题先用它拆帧，再把两帧异或/相减看藏的字。", "portable": true, "cat": "misc-img", "linkText": "直接下载 · 17.2MB"},
     {"name": "jadx-gui 1.3.1（自带 JRE）", "use": "APK 反编译看 Java 源码", "url": "https://aka.doubaocdn.com/s/JFrfjTY1eb", "note": "49.9MB。带 JRE，双击就能开，不用另装 Java。拖 apk 进去直接读 Java 代码找校验逻辑。", "portable": true, "cat": "re-dotnet", "linkText": "直接下载 · 49.9MB"},
     {"name": "John the Ripper CUDA", "use": "老格式哈希破解（含 CUDA 版）", "url": "https://aka.doubaocdn.com/s/4mWemlKdQg", "note": "34.5MB。hashcat 不吃的老格式（部分 zip/rar/office）用它兜底，命令行 john --wordlist=字典 hash.txt。", "portable": true, "cat": "misc-zip", "linkText": "直接下载 · 34.5MB"},
-    {"hidden":1,"name": "mimikatz trunk", "use": "Windows 凭据提取（内网题）", "url": "https://aka.doubaocdn.com/s/2bCHEDblEt", "note": "1.2MB。免安装单目录。拿了 shell 提权后抓明文密码/哈希，内网横向题的标配（仅用于授权测试环境）。", "portable": true, "cat": "web-exp", "linkText": "直接下载 · 1.2MB"},
     {"name": "NbtStudio", "use": "NetBIOS 扫主机名/工作组", "url": "https://aka.doubaocdn.com/s/gYRHz28wV2", "note": "1.1MB。免装。内网题先它扫一遍拿机器名，再决定下一步打哪台。", "portable": true, "cat": "misc-net", "linkText": "直接下载 · 1.1MB"},
     {"name": "NTFS 交换数据流编辑器", "use": "读写 NTFS 的 ADS 隐藏流", "url": "https://aka.doubaocdn.com/s/UbGKkPakwC", "note": "0.7MB。取证题里文件「大小对不上」时，用 dir /r 看到 :$DATA 就用它读 ADS 里的 flag。", "portable": true, "cat": "forensics-disk", "linkText": "直接下载 · 0.7MB"},
-    {"hidden":1,"name": "Platypus 反向 Shell 管理器", "use": "多台上线 shell 统一管理", "url": "https://aka.doubaocdn.com/s/V03NFepTcZ", "note": "12.3MB。免安装。批量反连、命令下发、文件传输，内网多目标时比一个个 nc 省事。", "portable": true, "cat": "web-exp", "linkText": "直接下载 · 12.3MB"},
     {"name": "procdump", "use": "进程内存 dump（配 Volatility）", "url": "https://aka.doubaocdn.com/s/o7hObXs0pU", "note": "0.2MB。取证/内存题现场 dump：procdump -ma 进程名 out.dmp，再丢给 Volatility 分析。", "portable": true, "cat": "forensics-mem", "linkText": "直接下载 · 0.2MB"},
     {"name": "RouterPassView v1.88", "use": "路由器配置文件里恢复宽带账号密码", "url": "https://aka.doubaocdn.com/s/5Vo4cAoHP2", "note": "0.1MB。免费小工具。题目给 router.conf/.bin 时，多数型号能直接解出 PPPoE 账号密码。", "portable": true, "cat": "misc-net", "linkText": "直接下载 · 0.1MB"},
     {"name": "SharpHostInfo", "use": "内网主机/端口快速探测", "url": "https://aka.doubaocdn.com/s/BDQPIn1ufO", "note": "0.03MB。免安装单 exe，C# 写的，不依赖 Python。内网段扫存活+常见端口，比 nmap 轻。", "portable": true, "cat": "web-scan", "linkText": "直接下载 · 0.03MB"},
     {"name": "Stegsolve（本地打包）", "use": "图片 LSB / 通道 / 帧查看", "url": "https://aka.doubaocdn.com/s/snqkWTrh5S", "note": "0.1MB。jar + bat，本机这份免装直接用（带好 bat 启动脚本）。看 LSB、切颜色通道、GIF 逐帧都行。", "portable": true, "cat": "misc-img", "linkText": "直接下载 · 0.1MB"},
     {"name": "suiyue-crypto 随波逐流加解密", "use": "批量加解密/编码转换合集", "url": "https://aka.doubaocdn.com/s/CMomsumhOK", "note": "26.4MB。免安装。随波逐流那套加解密合集的独立副本，和 V7.2 编码工具互补。", "portable": true, "cat": "misc-code", "linkText": "直接下载 · 26.4MB"},
-    {"hidden":1,"name": "THC-Hydra 9.5", "use": "网络服务密码爆破（ftp/ssh/http）", "url": "https://aka.doubaocdn.com/s/xCtDxjZJxB", "note": "0.9MB。Windows 版依赖常缺，爆破服务类题建议 WSL/Kali 里跑：hydra -l 用户名 -P 字典 ssh://目标。", "portable": true, "cat": "misc-zip", "linkText": "直接下载 · 0.9MB"},
     {"name": "tweakpng", "use": "改 PNG 块并自动重算 CRC", "url": "https://aka.doubaocdn.com/s/rVDd8DSuP0", "note": "0.2MB。免安装。改 IHDR 宽高后不用自己算 CRC，它保存时自动修，PNG 尺寸题最省事。", "portable": true, "cat": "misc-img", "linkText": "直接下载 · 0.2MB"},
     {"name": "WaterMark 水印工具", "use": "批量加水印/去水印、图章叠加", "url": "https://aka.doubaocdn.com/s/6NIUCRYQIB", "note": "0.05MB。小工具。做隐写练手素材或批量处理图片时用。", "portable": true, "cat": "misc-img", "linkText": "直接下载 · 0.05MB"},
-    {"hidden":1,"name": "WinHex 21.2 绿色单文件", "use": "十六进制编辑（免装单 exe）", "url": "https://aka.doubaocdn.com/s/15Abzhgoo1", "note": "5.2MB。商业软件的绿色单文件版，双击即用，不写注册表。比 HxD 多了磁盘/内存编辑，看文件尾结构很顺。", "portable": true, "cat": "misc-hex", "linkText": "直接下载 · 5.2MB"},
     {"name": "wxHexEditor 32 位", "use": "开源十六进制编辑器", "url": "https://aka.doubaocdn.com/s/NXUkrVJXx0", "note": "2.8MB。免安装。开源免费，大文件打开比 HxD 快，配脚本改二进制也行。", "portable": true, "cat": "misc-hex", "linkText": "直接下载 · 2.8MB"},
-    {"hidden":1,"name": "Ziperello 2.1", "use": "ZIP 密码恢复（图形化）", "url": "https://aka.doubaocdn.com/s/Kl93UTFB3V", "note": "2.6MB。商业软件免装版。只针对 zip，界面比 ARCHPR 简单，掩码/字典都能跑。", "portable": true, "cat": "misc-zip", "linkText": "直接下载 · 2.6MB"},
-    {"hidden":1,"name": "天狐渗透工具箱 社区版 V3.0（整包 · 7.93GB 分卷）", "use": "综合渗透平台：WebShell 管理、漏洞扫描、信息收集、内网工具全家桶", "url": "https://aka.doubaocdn.com/s/iwExtClnMg", "note": "13.8GB 原包压成 7.93GB，共 16 卷 53 个文件。这个链接是一个 .bat 脚本：放到新建文件夹里双击，它会自己下齐 53 个文件并把 009-016 的碎片拼回整卷，最后用 7-Zip 打开 fox3.7z.001 解压即可。浏览器下载 .bat 时若提示「可能有害」，选保留。断线重跑会续传，不用从头下。", "portable": true, "cat": "base-env", "linkText": "下载脚本 · 7.93GB"},
-    {"hidden":1,"name": "天狐工具箱 分卷直链清单（txt）", "use": "不想用 .bat 就按这份清单手动逐个下", "url": "https://aka.doubaocdn.com/s/zDilGKNdvT", "note": "纯文本，列全 53 条直链（001-008 整卷 + 009-016 碎片）。手动下完每卷用 copy /b 拼合，例如 copy /b f09a+f09b+f09c+f09d+f09e+f09f fox3.7z.009，拼齐 16 卷再用 7-Zip 打开 001。", "portable": true, "cat": "base-env", "linkText": "直接下载 · 3KB"},
-    {"hidden":1,"name": "随波逐流工具包（整包 · 9 个分类包 / 13.9GB）", "use": "随波逐流全套：原创软件、隐写、加密解密、Web 安全、逆向、PWN、密码爆破、常用软件", "url": "https://aka.doubaocdn.com/s/7qTOM3DhXC", "note": "17.4GB 原包按分类打成 9 个 zip（共 152 个文件），下载链接同样是一个 .bat：双击后自动下齐 152 个文件、把碎片拼回 9 个 zip，再用 7-Zip 逐个解压。最大那包是「随波逐流原创软件」8.48GB（87 片），其余分量小一些。断线重跑会续传。", "portable": true, "cat": "base-env", "linkText": "下载脚本 · 13.9GB"},
-    {"hidden":1,"name": "随波逐流 分卷直链清单（txt）", "use": "手动逐个下时按这份清单", "url": "https://aka.doubaocdn.com/s/gSmhv6Gtu3", "note": "列出 152 条直链，含 3 个整包（文件工具 / 靶场环境 / 密码爆破）与 149 个分片。分片按字母顺序 copy /b 拼回对应 zip，g=隐写、c=加密解密、m=常用软件、w=Web、p=PWN、r=逆向、o=原创软件。", "portable": true, "cat": "base-env", "linkText": "直接下载 · 8KB"},
   ];
 
   var elSearch = document.getElementById('dl-search');
@@ -3517,10 +3505,27 @@ function md5Hex(u8) {
       {id:'base-dict', name:'字典 / Payload'}
     ]}
   ];
-  var SHOW_HIDDEN = false;
-  try { SHOW_HIDDEN = localStorage.getItem('dl.showHidden') === '1'; } catch (e) {}
-  function isOff(it) { return !!(it && it.hidden && !SHOW_HIDDEN); }
-  var VISIBLE = DL_ITEMS.filter(function (it) { return !isOff(it); });
+  var VISIBLE = DL_ITEMS;
+  var DL_ENC = {"salt": "KZcAkAsHaJ/E7O0tqNOOww==", "iv": "XJ9RUOCGRPtYmsb2", "ct": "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"};
+  var dlUnlocked = false;
+  function b64u(str) {
+    var bin = atob(str), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function unlockHidden(pw) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), { name: 'PBKDF2' }, false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64u(DL_ENC.salt), iterations: 200000, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      })
+      .then(function (k) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u(DL_ENC.iv), additionalData: enc.encode('secbox-dl') }, k, b64u(DL_ENC.ct));
+      })
+      .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
 
   var curCat = 'all';   // all / dir:<方向> / <子分类>
   var openDir = '';     // 当前展开的方向
@@ -3706,12 +3711,43 @@ function md5Hex(u8) {
     elEmpty.hidden = shown > 0;
   }
 
+  function refreshCounts() {
+    var cn = allBtn.querySelector('.dl-cat-n');
+    if (cn) cn.textContent = VISIBLE.length;
+    DL_TREE.forEach(function (d) {
+      var db = elCats.querySelector('.dl-dir[data-dir="' + d.id + '"]');
+      if (db) db.querySelector('.dl-cat-n').textContent = dirCount(d);
+      d.subs.forEach(function (sub) {
+        var sb = elCats.querySelector('.dl-sub[data-cat="' + sub.id + '"]');
+        if (sb) sb.querySelector('.dl-sub-n').textContent = subCount(sub.id);
+      });
+    });
+  }
+
   var elTog = document.getElementById('dl-hidden-toggle');
   if (elTog) {
-    elTog.textContent = SHOW_HIDDEN ? '隐藏已下线条目' : '显示已下线条目 · 仅本机';
+    elTog.textContent = '用账户口令查看已下线条目';
     elTog.addEventListener('click', function () {
-      try { localStorage.setItem('dl.showHidden', SHOW_HIDDEN ? '0' : '1'); } catch (e) {}
-      location.reload();
+      if (dlUnlocked) return;
+      var pw = window.prompt('输入账户口令（只在本页内存里校验，不保存、不联网）');
+      if (!pw) return;
+      var label = elTog.textContent;
+      elTog.textContent = '校验中…';
+      unlockHidden(pw).then(function (items) {
+        items.forEach(function (it) {
+          DL_ITEMS.push(it);
+          elGrid.appendChild(buildCard(it));
+        });
+        refreshCounts();
+        cards = Array.prototype.slice.call(elGrid.children);
+        dlUnlocked = true;
+        elTog.textContent = '已解锁 ' + items.length + ' 条（本次会话有效）';
+        elTog.disabled = true;
+        applyFilter();
+      }).catch(function () {
+        elTog.textContent = '口令不对，重试一次';
+        setTimeout(function () { elTog.textContent = label; }, 1800);
+      });
     });
   }
 
@@ -5599,5 +5635,10 @@ function md5Hex(u8) {
   elIn.focus();
 })();
 </script>
+
+
+
+<script>
+
 </body>
 </html>
