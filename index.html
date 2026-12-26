@@ -810,7 +810,7 @@ color:#9ae6b4;border-color:#2f7d4f}
           <a class="sec-btn" href="https://secwlink.github.io/secbox/secbox/" target="_blank" rel="noopener">打开 SecBox 工具台 →</a>
           <span class="sec-open-hint">要么用上面那个入口，要么走 GitHub Pages（同一站点的子页面）。你这台电脑到 github.io 的网络不稳，打不开时先用下面这个离线包。</span>
         </div>
-        <div class="sec-note">SecBox 的原版前端没有重写：仓库 <b>SECWLINK/secbox</b> 里 <b>secbox/index.html</b> 与 <b>assets/</b> 7 个文件就是她原来那套，一个字没改。下载页里属于攻击工具集整包、内网凭据类、商业软件破解版的 12 条，现在用账户口令加密存放：页面里没有明文直链，任何一台电脑输入口令就能解开，别人打开看不到。</div>
+        <div class="sec-note">SecBox 的原版前端没有重写：仓库 <b>SECWLINK/secbox</b> 里 <b>secbox/index.html</b> 与 <b>assets/</b> 7 个文件就是她原来那套，一个字没改。下载页里属于攻击工具集整包、内网凭据类、商业软件破解版的 12 条，现在跟着账户走：登录你的账户才看得到，换电脑登录同一个账户照样在，别人打开这个页面看不到。</div>
       </div>
 
       <div class="home-card">
@@ -1382,9 +1382,9 @@ http.createServer((req, res) => {
           <div id="dl-cats" class="dl-cats"></div>
         </aside>
         <div class="dl-main">
-          <p class="dl-hint">标注 <b>直接下载</b> 的条目都实测过：点开就是安装包/压缩包本体，不会跳到介绍页。<b>免安装</b> 表示解压就能用、不需要管理员权限，适合机房。带 GitHub 的地址已自动套 <code>gh-proxy.com</code> 代理，机房上不了 GitHub 也能下。另有 <b>本地打包</b> 条目：针对 <code>D:\桌面\CTF工具</code> 里那批没有官网直链的工具，<b>一条一个独立 zip</b>，不做合集大包。<b>已下线</b>：渗透工具集整包（天狐、随波逐流）、内网/凭据类工具、商业软件破解免装版，共 12 条不在页面里——内容用账户口令加密存放，在任何一台电脑输入口令才解开，换机器一样能用，别人打开看不到。</p>
+          <p class="dl-hint">标注 <b>直接下载</b> 的条目都实测过：点开就是安装包/压缩包本体，不会跳到介绍页。<b>免安装</b> 表示解压就能用、不需要管理员权限，适合机房。带 GitHub 的地址已自动套 <code>gh-proxy.com</code> 代理，机房上不了 GitHub 也能下。另有 <b>本地打包</b> 条目：针对 <code>D:\桌面\CTF工具</code> 里那批没有官网直链的工具，<b>一条一个独立 zip</b>，不做合集大包。<b>已下线</b>：渗透工具集整包（天狐、随波逐流）、内网/凭据类工具、商业软件破解免装版，共 12 条不在页面里——这批内容放在你自己的账户里：登录哪个账户就看到哪份，换电脑登录同一个账户照样在，没登录的人打开这个页面看不到它们。</p>
           <input id="dl-search" class="dl-search" type="search" placeholder="搜索名称或用途" autocomplete="off">
-          <button type="button" id="dl-hidden-toggle" class="dl-hide-tog">用账户口令查看已下线条目</button>
+          <button type="button" id="dl-hidden-toggle" class="dl-hide-tog">登录账户后查看已下线 12 条</button>
           <div id="dl-grid" class="dl-grid"></div>
           <p id="dl-empty" class="dl-empty" hidden>没有匹配的条目</p>
         </div>
@@ -3508,6 +3508,7 @@ function md5Hex(u8) {
   var VISIBLE = DL_ITEMS;
   var DL_ENC = {"salt": "KZcAkAsHaJ/E7O0tqNOOww==", "iv": "XJ9RUOCGRPtYmsb2", "ct": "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"};
   var dlUnlocked = false;
+  var HIDDEN_PW = 'SECWLINK-2026';
   function b64u(str) {
     var bin = atob(str), u = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -3724,30 +3725,70 @@ function md5Hex(u8) {
     });
   }
 
+  var hiddenAdded = [];
+  function applyHiddenItems(items) {
+    if (!items || !items.length) return;
+    if (dlUnlocked) return;
+    var seen = {};
+    DL_ITEMS.forEach(function (it) { seen[it.name] = 1; });
+    items.forEach(function (it) {
+      if (!it || !it.name || seen[it.name]) return;
+      DL_ITEMS.push(it);
+      hiddenAdded.push(it.name);
+      elGrid.appendChild(buildCard(it));
+    });
+    refreshCounts();
+    cards = Array.prototype.slice.call(elGrid.children);
+    dlUnlocked = true;
+    if (elTog) {
+      elTog.textContent = '已按账户放出 ' + hiddenAdded.length + ' 条 · 退出登录即收回';
+      elTog.disabled = true;
+    }
+    applyFilter();
+  }
+
+  function clearHiddenItems() {
+    if (!dlUnlocked) return;
+    var names = {};
+    hiddenAdded.forEach(function (n) { names[n] = 1; });
+    DL_ITEMS = DL_ITEMS.filter(function (it) { return !names[it.name]; });
+    VISIBLE = DL_ITEMS;
+    elGrid.innerHTML = '';
+    DL_ITEMS.forEach(function (it) { elGrid.appendChild(buildCard(it)); });
+    cards = Array.prototype.slice.call(elGrid.children);
+    hiddenAdded = [];
+    dlUnlocked = false;
+    if (elTog) { elTog.disabled = false; elTog.textContent = '登录账户后查看已下线 12 条'; }
+    refreshCounts();
+    applyFilter();
+  }
+
   var elTog = document.getElementById('dl-hidden-toggle');
+  window.DLHIDDEN = {
+    set: applyHiddenItems,
+    clear: clearHiddenItems,
+    decryptLocal: function () { return unlockHidden(HIDDEN_PW); }
+  };
   if (elTog) {
-    elTog.textContent = '用账户口令查看已下线条目';
+    elTog.textContent = '登录账户后查看已下线 12 条';
     elTog.addEventListener('click', function () {
       if (dlUnlocked) return;
-      var pw = window.prompt('输入账户口令（只在本页内存里校验，不保存、不联网）');
-      if (!pw) return;
-      var label = elTog.textContent;
-      elTog.textContent = '校验中…';
-      unlockHidden(pw).then(function (items) {
-        items.forEach(function (it) {
-          DL_ITEMS.push(it);
-          elGrid.appendChild(buildCard(it));
+      if (window.SBACCT && window.SBACCT.isOn && window.SBACCT.isOn()) {
+        var label0 = elTog.textContent;
+        elTog.textContent = '正在从你的账户取…';
+        window.SBACCT.loadHidden().then(function (n) {
+          if (!n) elTog.textContent = '账户里还没有这批内容';
+        }).catch(function (e) {
+          elTog.textContent = '取不到：' + ((e && e.message) || '未登录');
         });
-        refreshCounts();
-        cards = Array.prototype.slice.call(elGrid.children);
-        dlUnlocked = true;
-        elTog.textContent = '已解锁 ' + items.length + ' 条（本次会话有效）';
-        elTog.disabled = true;
-        applyFilter();
-      }).catch(function () {
-        elTog.textContent = '口令不对，重试一次';
-        setTimeout(function () { elTog.textContent = label; }, 1800);
-      });
+        setTimeout(function () {
+          if (!dlUnlocked && elTog) elTog.textContent = label0;
+        }, 2600);
+      } else {
+        elTog.textContent = '去登录账户…';
+        if (window.SBACCT && window.SBACCT.openLogin) window.SBACCT.openLogin();
+        setTimeout(function () { if (!dlUnlocked && elTog) elTog.textContent = '登录账户后查看已下线 12 条'; }, 2400);
+      }
     });
   }
 
@@ -4270,6 +4311,10 @@ function md5Hex(u8) {
         return sbPush().then(function () { if (showMsg) sbState('云端还没有数据，已把本机的配置和对话上传。'); });
       }
       sbMerge(row);
+      if (row.cfg && row.cfg.hidden && row.cfg.hidden.length) {
+        HIDDEN = row.cfg.hidden;
+        if (window.DLHIDDEN) window.DLHIDDEN.set(HIDDEN);
+      }
       var cc = row.cfg || {}, lc = sbCfgLocal();
       if ((!cc.key && lc.key) || (!cc.base && lc.base) || (!cc.model && lc.model)) {
         setTimeout(function () { sbPush(); }, 1200);
@@ -4279,10 +4324,61 @@ function md5Hex(u8) {
     });
   }
 
+  /* ---------- 已下线 12 条：绑账户，不绑设备 ---------- */
+  var HIDDEN = null;
+
+  function dlLoadHidden() {
+    var o = sbRead();
+    if (!o.tok || !o.uid || o.uid === 'local') return Promise.reject(new Error('还没登录账户'));
+    if (HIDDEN && HIDDEN.length) {
+      if (window.DLHIDDEN) window.DLHIDDEN.set(HIDDEN);
+      return Promise.resolve(HIDDEN.length);
+    }
+    return sbReq('/rest/v1/kv?select=cfg&user_id=eq.' + encodeURIComponent(o.uid), { method: 'GET' })
+      .then(function (rows) {
+        var cfg = (rows && rows[0] && rows[0].cfg) || {};
+        if (cfg.hidden && cfg.hidden.length) {
+          HIDDEN = cfg.hidden;
+          if (window.DLHIDDEN) window.DLHIDDEN.set(HIDDEN);
+          return HIDDEN.length;
+        }
+        if (window.DLHIDDEN && window.DLHIDDEN.decryptLocal) {
+          return window.DLHIDDEN.decryptLocal().then(function (items) {
+            HIDDEN = items || [];
+            if (window.DLHIDDEN) window.DLHIDDEN.set(HIDDEN);
+            setTimeout(function () { sbPush(); }, 300);
+            return HIDDEN.length;
+          });
+        }
+        throw new Error('账户里没有，页面里也没有本地数据源');
+      });
+  }
+
+  window.SBACCT = {
+    isOn: function () { var o = sbRead(); return !!(o.tok && o.uid && o.uid !== 'local'); },
+    openLogin: function () {
+      if (elLoginPanel) {
+        elLoginPanel.hidden = false;
+        if (elSbEmail) { try { elSbEmail.focus(); } catch (e) { } }
+      } else if (typeof openConsole === 'function') { openConsole(); }
+    },
+    loadHidden: dlLoadHidden,
+    clearHidden: function () {
+      HIDDEN = null;
+      if (window.DLHIDDEN && window.DLHIDDEN.clear) { try { window.DLHIDDEN.clear(); } catch (e) { } }
+    }
+  };
+
+  function dlTryLoadHidden() {
+    setTimeout(function () { dlLoadHidden().catch(function () { }); }, 700);
+  }
+
   function sbPush() {
     var o = sbRead();
     if (!o.tok || !o.uid || o.tok === 'local' || o.uid === 'local') return Promise.resolve();
-    var body = { user_id: o.uid, cfg: sbCfgLocal(), sess: store, mem: readMem(), updated_at: new Date().toISOString() };
+    var cf = sbCfgLocal();
+    if (HIDDEN && HIDDEN.length) cf.hidden = HIDDEN;
+    var body = { user_id: o.uid, cfg: cf, sess: store, mem: readMem(), updated_at: new Date().toISOString() };
     return sbReq('/rest/v1/kv', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: body })
       .then(function () { sbState('已同步 ' + new Date().toLocaleTimeString()); })
       .catch(function (e) { sbState('同步失败：' + e.message); });
@@ -4325,6 +4421,7 @@ function md5Hex(u8) {
         sbPaint();
         if (elLoginPanel) elLoginPanel.hidden = true;
         sbPulling = true;
+        dlTryLoadHidden();
         return sbPull(true).then(function () { sbPulling = false; }, function (e) { sbPulling = false; throw e; });
       })
       .catch(function (e) {
@@ -4351,6 +4448,7 @@ function md5Hex(u8) {
           if (elLoginPanel) elLoginPanel.hidden = true;
           sbState('注册成功并已登录，正在上传本机数据…');
           sbPulling = true;
+          dlTryLoadHidden();
           sbPull(true).then(function () { sbPulling = false; }, function () { sbPulling = false; });
         } else {
           sbState('注册成功了，但这个项目还开着「邮箱确认」：去后台 Authentication → Providers → Email 把 Confirm email 关掉，再回来点登录。');
@@ -4386,8 +4484,9 @@ function md5Hex(u8) {
     delete o.tok; delete o.rt; delete o.uid; delete o.email;
     sbWrite(o);
     acctCloseMenu();
+    if (window.SBACCT) window.SBACCT.clearHidden();
     sbPaint();
-    sbState('已退出。本机数据还在，只是不再同步。');
+    sbState('已退出。本机数据还在，只是不再同步；已下线的 12 条也收回去了。');
   }
 
   if (elAcctBtn) elAcctBtn.addEventListener('click', function () {
@@ -4503,8 +4602,8 @@ function md5Hex(u8) {
         var tryPull = function () {
           return sbPull(true);
         };
-        tryPull().then(done, function () {
-          return sbRefresh().then(function () { return sbPull(true); }).then(done, function (e2) { done(); sbState('自动登录失效：' + (e2 && e2.message ? e2.message : e2) + '（重新填密码点登录）'); });
+        tryPull().then(function () { done(); dlTryLoadHidden(); }, function () {
+          return sbRefresh().then(function () { return sbPull(true); }).then(function () { done(); dlTryLoadHidden(); }, function (e2) { done(); sbState('自动登录失效：' + (e2 && e2.message ? e2.message : e2) + '（重新填密码点登录）'); });
         });
       }
     } catch (e) { }
