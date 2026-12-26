@@ -165,6 +165,7 @@ section.on{display:block}
 .sec-head h2{margin:0;font-size:16px}
 .sec-own{font-size:11px;padding:2px 7px;border-radius:20px;background:rgba(90,150,255,.14);border:1px solid rgba(90,150,255,.38);color:#cfe3ff}
 .sec-ver{font-size:11px;padding:2px 7px;border:1px solid var(--line);border-radius:20px;color:#8b93a3;font-variant-numeric:tabular-nums}
+.nav-sec{color:#8fd0ff!important;border-bottom-color:#8fd0ff!important}
 .sec-open{margin:14px 0 2px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sec-btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--main);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
 .sec-btn:hover{filter:brightness(1.08)}
@@ -792,6 +793,7 @@ color:#9ae6b4;border-color:#2f7d4f}
   <a href="#tools">离线工具</a>
   <a href="#ai" class="on">AI 解题</a>
   <a href="#dl">下载链接</a>
+  <a href="./secbox/" class="nav-sec">SecBox 工具台 →</a>
 </nav>
 
 <main>
@@ -805,10 +807,11 @@ color:#9ae6b4;border-color:#2f7d4f}
           <span class="sec-own">我的项目</span>
           <span class="sec-ver">v1.0 · 10 类 56 项</span>
         </div>
-        <p>除了这个 CTF 工具箱，我还做了一套更全的浏览器端安全工具：编码解码、加密算法、哈希校验、隐写分析、压缩包处理、流量与 SQL、信息收集、二维码、区块链、杂项，10 类 56 项，运算全在浏览器本地做、不上传。它在 GitHub Pages 上和这个工具箱是<b>同一个站点</b>（根页是工具箱，<b>secbox/</b> 子页就是这套工具）；豆包这个应用平台只挂单页，子路径会 404，所以这里只能给外链入口，打不开多半是你这台电脑到 github.io 的网络不通（换网络或挂代理再试）。</p>
+        <p>除了这个 CTF 工具箱，我还做了一套更全的浏览器端安全工具：编码解码、加密算法、哈希校验、隐写分析、压缩包处理、流量与 SQL、信息收集、二维码、区块链、杂项，10 类 56 项，运算全在浏览器本地做、不上传。它就是这个站点的<b>第二页（secbox/）</b>：和工具箱同一个域名、同一次部署，从上面的「SecBox 工具台」直接进，不跳外站。</p>
         <div class="sec-open">
-          <a class="sec-btn" href="https://secwlink.github.io/secbox/secbox/" target="_blank" rel="noopener">打开 SecBox 工具台 →</a>
-          <span class="sec-open-hint">要么用上面那个入口，要么走 GitHub Pages（同一站点的子页面）。你这台电脑到 github.io 的网络不稳，打不开时先用下面这个离线包。</span>
+          <a class="sec-btn" href="./secbox/">打开 SecBox 工具台 →</a>
+          <a class="sec-btn ghost" href="https://github.com/SECWLINK/secbox" target="_blank" rel="noopener">看源码</a>
+          <span class="sec-open-hint">站内第二页，点进去就是；源码在 SECWLINK/secbox 仓库，前端原版照搬没改。</span>
         </div>
         <div class="sec-note">SecBox 的原版前端没有重写：仓库 <b>SECWLINK/secbox</b> 里 <b>secbox/index.html</b> 与 <b>assets/</b> 7 个文件就是她原来那套，一个字没改。下载页里属于攻击工具集整包、内网凭据类、商业软件破解版的 12 条，现在跟着账户走：登录你的账户才看得到，换电脑登录同一个账户照样在，别人打开这个页面看不到。</div>
       </div>
